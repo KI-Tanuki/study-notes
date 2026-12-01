@@ -38,12 +38,32 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   th,td{padding:6px 8px;min-width:4em}
   thead th,tbody th{white-space:normal}
 
+  /* 横にスクロールできる表・図：続きがある側の端に影を出す（スクロールすると影が消える） */
+  .tbl,.fg,.kb-fig{
+    background-color:var(--surface);
+    background-image:
+      linear-gradient(to right,var(--surface) 40%,transparent),
+      linear-gradient(to left,var(--surface) 40%,transparent),
+      radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent),
+      radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent);
+    background-position:left center,right center,left center,right center;
+    background-size:28px 100%,28px 100%,12px 100%,12px 100%;
+    background-repeat:no-repeat;
+    background-attachment:local,local,scroll,scroll;
+  }
+
+  /* 図（最小幅がスマホの画面より広いもの）は、横にスクロールできることを上に表示する */
+  .fg:has(svg.w5)::before,.fg:has(svg.w4)::before,.kb-fig::before{content:"図は横にスクロールできます →";display:block;position:sticky;left:0;width:max-content;font-size:12px;line-height:1.4;color:var(--muted);margin:0 0 6px}
+
+  /* 修正一覧：「修正内容」「根拠」の列が潰れないようにする */
+  #revlist td:nth-child(4),#revlist td:nth-child(5){min-width:11em}
+
   /* 式・補足・語呂 */
   .f{font-size:15px}
   .f>.k{white-space:normal}
   .ai,.note,.rev-block{font-size:15px}
   .goro{grid-template-columns:minmax(0,1fr)}
 
-  /* 目次へ戻るボタン */
-  .m-totop{display:block;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:10;background:var(--accent);color:var(--surface);text-decoration:none;font-size:13px;font-weight:700;line-height:1;padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  /* 目次へ戻るボタン（本文の行末を隠しにくいよう小さく・半透明に） */
+  .m-totop{display:block;position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:10;background:var(--accent);color:var(--surface);text-decoration:none;font-size:12px;font-weight:700;line-height:1;padding:8px 11px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2);opacity:.82}
 }
