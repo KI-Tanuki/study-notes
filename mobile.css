@@ -1,12 +1,14 @@
 /* スマホ表示用の追加スタイル（matome.html の復号後に読み込む。本文の内容は変更しない） */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-section[id],.vol[id],[id]{scroll-margin-top:12px}
+[id]{scroll-margin-top:12px}
 .m-totop{display:none}
 
 @media (max-width:860px){
   body{font-size:16px;line-height:1.85}
   .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:16px 80px;gap:16px}
   main{overflow-wrap:break-word}
+  /* 上部に固定された冊タブ（#volTabs）の下に見出しが隠れないようにする */
+  [id]{scroll-margin-top:64px}
 
   /* 見出し・凡例 */
   header.top{padding-bottom:12px}
@@ -30,10 +32,10 @@ section[id],.vol[id],[id]{scroll-margin-top:12px}
   p,li{max-width:none}
   ul,ol{padding-left:1.25em}
 
-  /* 表：見出しセルも折り返して画面幅に収める（収まらない表は従来どおり横スクロール） */
+  /* 表：見出しセルも折り返す。列は4文字分より細くしない（1〜2文字ずつ縦に並ぶのを防ぐ。収まらない表は横スクロール） */
   .tbl{-webkit-overflow-scrolling:touch}
   table{font-size:14px}
-  th,td{padding:6px 8px}
+  th,td{padding:6px 8px;min-width:4em}
   thead th,tbody th{white-space:normal}
 
   /* 式・補足・語呂 */
