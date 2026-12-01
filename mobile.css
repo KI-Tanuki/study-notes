@@ -1,0 +1,47 @@
+/* スマホ表示用の追加スタイル（matome.html の復号後に読み込む。本文の内容は変更しない） */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+section[id],.vol[id],[id]{scroll-margin-top:12px}
+.m-totop{display:none}
+
+@media (max-width:860px){
+  body{font-size:16px;line-height:1.85}
+  .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:16px 80px;gap:16px}
+  main{overflow-wrap:break-word}
+
+  /* 見出し・凡例 */
+  header.top{padding-bottom:12px}
+  header.top h1{font-size:24px}
+  .legend{font-size:12.5px;gap:6px 12px}
+  h2{font-size:20px;gap:8px}
+  h2.vt{font-size:22px}
+  h3{font-size:16.5px;margin-top:20px}
+  section{padding-block:22px 6px}
+  .vol{margin-top:28px;padding-top:20px}
+
+  /* 目次：横に長い帯をやめ、縦の一覧にする */
+  nav.toc{overflow:visible;border:1px solid var(--rule);background:var(--surface);border-radius:6px;padding:4px 6px 6px;font-size:14px}
+  nav.toc ol{flex-direction:column;flex-wrap:nowrap;gap:0}
+  nav.toc a{white-space:normal;background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:8px 6px}
+  nav.toc .grp{padding:12px 6px 2px}
+  .mini{font-size:14px;padding:8px 12px}
+  .mini ol{gap:6px 14px}
+
+  /* 本文の幅・リスト */
+  p,li{max-width:none}
+  ul,ol{padding-left:1.25em}
+
+  /* 表：見出しセルも折り返して画面幅に収める（収まらない表は従来どおり横スクロール） */
+  .tbl{-webkit-overflow-scrolling:touch}
+  table{font-size:14px}
+  th,td{padding:6px 8px}
+  thead th,tbody th{white-space:normal}
+
+  /* 式・補足・語呂 */
+  .f{font-size:15px}
+  .f>.k{white-space:normal}
+  .ai,.note,.rev-block{font-size:15px}
+  .goro{grid-template-columns:minmax(0,1fr)}
+
+  /* 目次へ戻るボタン */
+  .m-totop{display:block;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:10;background:var(--accent);color:var(--surface);text-decoration:none;font-size:13px;font-weight:700;line-height:1;padding:10px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+}

@@ -826,7 +826,20 @@ exports.init = init;
             const templateConfig = {
                 rememberExpirationKey: "staticrypt_expiration",
                 rememberPassphraseKey: "staticrypt_passphrase",
-                replaceHtmlCallback: null,
+                // 復号後のページにスマホ用の表示設定（viewport・mobile.css・目次ボタン）を足す。本文は変更しない
+                replaceHtmlCallback: function (plainHTML) {
+                    const viewport =
+                        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
+                    // <!DOCTYPE> がある場合はその直後に入れる（前に入れると互換モードになるため）
+                    document.write(
+                        plainHTML.replace(/^(\s*<!doctype[^>]*>)?/i, function (m) {
+                            return m + viewport;
+                        }) +
+                            '<link rel="stylesheet" href="mobile.css">' +
+                            '<a class="m-totop" href="#" aria-label="目次へ戻る">▲ 目次</a>'
+                    );
+                    document.close();
+                },
                 clearLocalStorageCallback: null,
             };
 
