@@ -2,6 +2,7 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 [id]{scroll-margin-top:12px}
 .m-totop{display:none}
+.m-menu-btn,.m-scrim{display:none}
 
 @media (max-width:860px){
   body{font-size:16px;line-height:1.85}
@@ -20,11 +21,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   section{padding-block:22px 6px}
   .vol{margin-top:28px;padding-top:20px}
 
-  /* 目次：横に長い帯をやめ、縦の一覧にする */
-  nav.toc{overflow:visible;border:1px solid var(--rule);background:var(--surface);border-radius:6px;padding:4px 6px 6px;font-size:14px}
+  /* 目次：左から開くメニューにする（冊タブ左端の「☰ 目次」・右下の「目次」ボタンで開く） */
+  nav.toc{position:fixed;top:0;left:0;bottom:0;z-index:80;width:min(84vw,330px);max-height:none;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:0;border-right:1px solid var(--rule);border-radius:0;padding:max(12px,env(safe-area-inset-top,0px)) 8px max(20px,env(safe-area-inset-bottom,0px));font-size:14px;box-shadow:2px 0 14px rgba(0,0,0,.18);transform:translateX(-105%);visibility:hidden;transition:transform .2s ease,visibility .2s}
+  body.toc-open nav.toc{transform:none;visibility:visible}
   nav.toc ol{flex-direction:column;flex-wrap:nowrap;gap:0}
-  nav.toc a{white-space:normal;background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:8px 6px}
+  nav.toc a{white-space:normal;background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:9px 6px}
   nav.toc .grp{padding:12px 6px 2px}
+  .m-scrim{display:block;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.toc-open .m-scrim{opacity:1;pointer-events:auto}
+  body.toc-open{overflow:hidden}
+  #volTabs .m-menu-btn{display:block;position:sticky;left:0;z-index:1;background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
   .mini{font-size:14px;padding:8px 12px}
   .mini ol{gap:6px 14px}
 
