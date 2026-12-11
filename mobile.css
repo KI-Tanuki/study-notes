@@ -22,7 +22,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .vol{margin-top:28px;padding-top:20px}
 
   /* 目次：左から開くメニューにする（冊タブ左端の「☰ 目次」・右下の「目次」ボタンで開く） */
-  nav.toc{position:fixed;top:0;left:0;bottom:0;z-index:80;width:min(84vw,330px);max-height:none;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:0;border-right:1px solid var(--rule);border-radius:0;padding:max(12px,env(safe-area-inset-top,0px)) 8px max(20px,env(safe-area-inset-bottom,0px));font-size:14px;box-shadow:2px 0 14px rgba(0,0,0,.18);transform:translateX(-105%);visibility:hidden;transition:transform .2s ease,visibility .2s}
+  nav.toc{position:fixed;top:0;left:0;bottom:auto;height:100vh;height:100dvh;box-sizing:border-box;z-index:80;width:min(84vw,330px);max-height:none;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:0;border-right:1px solid var(--rule);border-radius:0;padding:max(12px,env(safe-area-inset-top,0px)) 8px max(20px,env(safe-area-inset-bottom,0px));font-size:14px;box-shadow:2px 0 14px rgba(0,0,0,.18);transform:translateX(-105%);visibility:hidden;transition:transform .2s ease,visibility .2s}
   body.toc-open nav.toc{transform:none;visibility:visible}
   nav.toc ol{flex-direction:column;flex-wrap:nowrap;gap:0}
   nav.toc a{white-space:normal;background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:9px 6px}
